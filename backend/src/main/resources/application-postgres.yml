@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bank_risk
+    username: bank_risk
+    password: bank_risk
+    driver-class-name: org.postgresql.Driver
+  h2:
+    console:
+      enabled: false

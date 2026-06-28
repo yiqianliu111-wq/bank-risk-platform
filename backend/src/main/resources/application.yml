@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: bank-risk-platform
+  datasource:
+    url: jdbc:h2:file:./data/bank-risk;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  sql:
+    init:
+      mode: always
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  jwt-secret: "change-this-demo-secret-before-production"
+  sql:
+    max-rows: 200
+    timeout-seconds: 5
+    allowed-tables:
+      - customer_info
+      - account_info
+      - blacklist_account
+      - transaction_flow
+      - risk_rule
+      - risk_event
+      - sql_query_log
+      - operation_log

@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: bank-risk-postgres
+    environment:
+      POSTGRES_DB: bank_risk
+      POSTGRES_USER: bank_risk
+      POSTGRES_PASSWORD: bank_risk
+    ports:
+      - "5432:5432"
+    volumes:
+      - bank-risk-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bank_risk -d bank_risk"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: bank-risk-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  bank-risk-postgres:
